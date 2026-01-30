@@ -16,6 +16,7 @@ scrapper/*.log
 scrapper/ghostdriver.log
 ui/backend/instance/
 
-# Data (Optional - Keep this if you want to share the job list, but usually local)
-# data/jobs_master.xlsx
-# data/resumes/*.pdf
+# Data (Local user data - Do not share)
+data/jobs_master.xlsx
+data/resumes/*.pdf
+data/processed_jobs_history.json
