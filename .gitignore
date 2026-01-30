@@ -20,4 +20,4 @@ ui/backend/instance/
 data/jobs_master.xlsx
 data/resumes/*.pdf
 data/processed_jobs_history.json
-data/master_resume.txt
+data/resume.txt
