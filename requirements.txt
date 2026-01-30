@@ -1,0 +1,8 @@
+pandas
+uvicorn
+fastapi
+python-dotenv
+playwright
+openpyxl
+requests
+beautifulsoup4

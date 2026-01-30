@@ -12,25 +12,25 @@ Ensure you have the following installed on your Mac:
 *   **Node.js & npm** (For the Dashboard)
 *   **Google Chrome** (For scraping)
 
-### 2. Install Dependencies
+### 2. Install Dependencies (The Easy Way)
 Open your terminal in this folder (`job_helper`) and run:
 
 ```bash
-# 1. Create a Python Virtual Environment
-python3 -m venv venv
-source venv/bin/activate
+# Make the setup script executable (first time only)
+chmod +x setup.sh
 
-# 2. Install Python Libraries
-pip install -r requirements.txt
-playwright install
-
-# 3. Install Dashboard Libraries
-cd ui/frontend
-npm install
-cd ../..
+# Run the one-click setup
+./setup.sh
 ```
 
+This script will:
+*   Create a Python virtual environment
+*   Install all Python libraries
+*   Install the frontend dashboard
+*   Create your `.env` file (if missing)
+
 ### 3. Environment Setup
+1.  Open `.env` and verify your `CHROME_PATH` (the setup script created this for you).
 1.  Copy the example config:
     ```bash
     cp .env.example .env
