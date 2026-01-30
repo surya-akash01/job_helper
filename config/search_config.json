@@ -11,7 +11,7 @@
     },
     {
         "role_name": "Data Scientist",
-        "keywords": "\"Data Scientist\" AND (\"Machine Learning\" OR \"Deep Learning\" OR \"AI\" OR \"Generative AI\") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)",
+        "keywords": "(\"Data Scientist\" ) AND (\"Machine Learning\" OR \"Deep Learning\" OR \"AI\" OR \"Generative AI\") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)",
         "count": 40
     }
 ]
