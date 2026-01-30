@@ -98,7 +98,12 @@ def get_jobs():
             
             # Load analysis data from file if available
             analysis_path = job.get('Analysis_File')
-            if pd.notna(analysis_path) and isinstance(analysis_path, str) and os.path.exists(analysis_path):
+            if pd.notna(analysis_path) and isinstance(analysis_path, str):
+                # Fix legacy typo in path if present
+                if 'anlysis_results' in analysis_path:
+                    analysis_path = analysis_path.replace('anlysis_results', 'analysis')
+                
+                if os.path.exists(analysis_path):
                 try:
                     with open(analysis_path, 'r') as f:
                         analysis_data = json.load(f)
