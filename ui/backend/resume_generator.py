@@ -29,7 +29,7 @@ class SingleResumeGenerator:
             return json.load(f)
 
     def _escape_latex(self, text: str) -> str:
-        """Escape special LaTeX characters (but NOT backslashes for \item)."""
+        r"""Escape special LaTeX characters (but NOT backslashes for \item)."""
         if not isinstance(text, str):
             return str(text)
 
@@ -98,11 +98,11 @@ class SingleResumeGenerator:
         return re.sub(pattern, replacer, content, flags=re.DOTALL)
 
     def _update_experience_points(self, content: str, points: list) -> str:
-        """Update the AI/ML Engineer experience bullet points."""
-        # Pattern to match the AI/ML Engineer section's itemize
+        """Update the experience bullet points."""
+        # Pattern to match the specific project section
+        # Targets: \textbf{Predictive Customer Churn Analysis & Retention Dashboard}
         pattern = (
-            r'(\\textbf\{AI/ML Engineer\}.*?'
-            r'\{Grootan Technologies.*?\}\s*'
+            r'(\\textbf\{Predictive Customer Churn Analysis \\& Retention Dashboard\}\s*'
             r'\\begin\{itemize\})'
             r'(.*?)'
             r'(\\end\{itemize\})'

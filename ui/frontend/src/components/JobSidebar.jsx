@@ -227,7 +227,8 @@ const JobSidebar = ({ job, onClose, onStatusChange, onNext, onPrev, hasNext, has
                     location: dataToSave.location,
                     tech_stack: dataToSave.tech_stack,
                     suggested_tech_stack: dataToSave.suggested_tech_stack,
-                    points: dataToSave.points
+                    points: dataToSave.points,
+                    ats_score: dataToSave.ats_score
                 })
             })
 
@@ -380,12 +381,34 @@ const JobSidebar = ({ job, onClose, onStatusChange, onNext, onPrev, hasNext, has
                     <div className="sidebar-content">
                         {/* Top Stats */}
                         <div className="ats-score-section">
-                            <div className="score-badge" style={{
-                                background: `conic-gradient(#4caf50 ${normalizedData.ats_score || 0}%, #eee 0)`
-                            }}>
-                                <span className="score-text">{normalizedData.ats_score}</span>
-                            </div>
-                            <span className="score-label">ATS Score</span>
+                            {editMode ? (
+                                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                    <input
+                                        type="text"
+                                        value={editedData.ats_score}
+                                        onChange={(e) => setEditedData({ ...editedData, ats_score: e.target.value })}
+                                        style={{
+                                            width: '60px',
+                                            textAlign: 'center',
+                                            padding: '4px',
+                                            borderRadius: '4px',
+                                            border: '1px solid #cbd5e0',
+                                            fontWeight: 'bold',
+                                            color: '#2d3748'
+                                        }}
+                                    />
+                                    <span className="score-label" style={{ marginTop: '4px' }}>Edit Score</span>
+                                </div>
+                            ) : (
+                                <>
+                                    <div className="score-badge" style={{
+                                        background: `conic-gradient(#4caf50 ${normalizedData.ats_score || 0}%, #eee 0)`
+                                    }}>
+                                        <span className="score-text">{normalizedData.ats_score}</span>
+                                    </div>
+                                    <span className="score-label">ATS Score</span>
+                                </>
+                            )}
                         </div>
 
                         {/* Status Dropdown */}

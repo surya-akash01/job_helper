@@ -6,7 +6,6 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 \usepackage{setspace}
-\usepackage{fontawesome5}
 \usepackage{paracol}
 
 % ---------- GLOBAL SETTINGS ----------
@@ -43,16 +42,16 @@
 \noindent
 \begin{minipage}[t]{0.32\textwidth}
 \vspace{2em}
-{\fontsize{22.5}{25.5}\selectfont \textbf{SUJAN}\\[1ex]  % reduce space between lines
-\textbf{DORA}}\\[0.6em]  % spacing after DORA
-{\fontsize{11.5}{13.5}\selectfont\textbf{AI Engineer}}  % aligned left under name
+{\fontsize{22.5}{25.5}\selectfont \textbf{VENKATA}\\[1ex]  % reduce space between lines
+\textbf{GUNUPATI}}\\[0.6em]  % spacing after last name
+{\fontsize{11.5}{13.5}\selectfont\textbf{Data Analyst}}  % aligned left under name
 \end{minipage}
 \hfill
 \hfill
 \begin{minipage}[t]{0.68\textwidth}
 
 \section{Professional Summary}
-AI/ML Engineer with 2 years of hands-on experience delivering production-ready AI solutions, with a focus on LLM- and RAG-based document QA systems. Improved document QA accuracy by 20\%, reduced MFA verification load by 25\%, and streamlined ID authentication pipelines. Recent graduate with strong proficiency in Python, PyTorch, TensorFlow, OpenCV, and AWS, and a solid foundation in LLMs, RAG systems, model evaluation, and end-to-end ML workflows.
+Entry-level Data Analyst with Master's in Computer Science (Data Science) and strong foundation in Excel (Advanced), SQL, Python, Tableau, and Power BI. Hands-on experience through analytical projects involving data cleaning, exploratory data analysis, dashboard development, KPI reporting, and statistical modeling on datasets exceeding 100,000 records. Skilled in gathering business requirements, performing data validation, and transforming raw data into actionable insights.
 \end{minipage}
 
 \vspace{0.6em}
@@ -66,76 +65,69 @@ AI/ML Engineer with 2 years of hands-on experience delivering production-ready A
 \begin{spacing}{1}
 \section{Contact}
 \vspace{0.3em}
-\faMapMarker\ Springfield, MO, USA\\
-\faPhone\ +1 (940) 843-0811\\
-\faEnvelope\ \href{mailto:sujanworkofficial@gmail.com}{sujanworkofficial@gmail.com}\\
-\faLinkedin\ \href{https://www.linkedin.com/in/sujan-dora-6110a4190}{linkedin.com/in/sujan-dora}
-
-\faGithub\ \href{https://github.com/sai-sujan}{github.com/sujandora}\\
-\faGlobe\ \href{https://sai-sujan.github.io/My-portfolio/}{My-portfolio}
+$\bullet$ Springfield, MO, USA\\
+$\bullet$ +1 (940) 536-3431\\
+$\bullet$ \href{mailto:suryaakashworkofficial@gmail.com}{suryaakashworkofficial@gmail.com}\\
+$\bullet$ \href{https://linkedin.com/in/surya-akash-gunupati
+}{linkedin.com/in/venkata-gunupati}
 \end{spacing}
 \vspace{0.4em}
 
 \section*{TECHNICAL SKILLS}
 \vspace{0.3em}
-\textbf{Programming Languages}
+\textbf{Data Analysis \& Visualization}
 \begin{itemize}[leftmargin=2em]
-  \item Python
-  \item SQL
+  \item Excel (Advanced)
+  \item SQL (MySQL, PostgreSQL, MS SQL Server)
+  \item Tableau
+  \item Power BI
+  \item Python (Pandas, NumPy, Matplotlib, Seaborn, Plotly)
 \end{itemize}
 
-\textbf{ML Frameworks \& Libraries}
+\textbf{Business Intelligence \& Reporting}
 \begin{itemize}[leftmargin=2em]
-  \item TensorFlow
-  \item PyTorch
-  \item Scikit-learn
-  \item Hugging Face Transformers
+  \item Dashboard Development
+  \item KPI Tracking
+  \item Ad-hoc Analysis
+  \item Requirements Gathering
+  \item ETL Processes
+  \item Data Modeling
+  \item Root Cause Analysis
+  \item Performance Reporting
 \end{itemize}
 
-\textbf{LLM \& NLP Tools}
+\textbf{Data Quality \& Governance}
 \begin{itemize}[leftmargin=2em]
-  \item LangChain
-  \item LangSmith
-  \item LlamaIndex
-  \item Multi-Agents
-  \item Finetuning (LoRA, QLoRA)
-  \item OpenAI, Ollama
-  \item RAG Systems
+  \item Data Validation
+  \item Data Accuracy
+  \item Data Quality Checks
+  \item Data Reconciliation
 \end{itemize}
 
-\textbf{ML Specializations}
+\textbf{Statistical Methods}
 \begin{itemize}[leftmargin=2em]
-  \item Deep Learning
-  \item Computer Vision
-  \item Anomaly Detection
+  \item Hypothesis Testing
+  \item A/B Testing
+  \item Regression Analysis
+  \item Time Series Forecasting
+  \item Exploratory Data Analysis (EDA)
+  \item Predictive Modeling
 \end{itemize}
 
-\textbf{MLOps \& Deployment}
+\textbf{Tools}
 \begin{itemize}[leftmargin=2em]
-  \item MLflow
-  \item Git, GitHub Actions
-  \item CI/CD Pipelines
-  \item Model Deployment
-\end{itemize}
-
-\textbf{Cloud \& Infrastructure}
-\begin{itemize}[leftmargin=2em]
+  \item Git
+  \item Jupyter Notebook
+  \item Google Analytics
   \item AWS
-  \item Azure
+  \item Microsoft Office Suite
 \end{itemize}
 
-\textbf{Databases \& AI Infrastructure}
+\textbf{Machine Learning}
 \begin{itemize}[leftmargin=2em]
-  \item PostgreSQL, MySQL, MongoDB
-  \item Weaviate
-  \item FAISS
-  \item ChromaDB
-\end{itemize}
-
-\textbf{Web \& DevOps}
-\begin{itemize}[leftmargin=2em]
-  \item FastAPI
-  \item Docker Containerization
+  \item Scikit-learn
+  \item Feature Engineering
+  \item Model Evaluation
 \end{itemize}
 
 \switchcolumn
@@ -143,60 +135,57 @@ AI/ML Engineer with 2 years of hands-on experience delivering production-ready A
 %==================== RIGHT COLUMN ====================
 
 \section{Education}
-\textbf{Missouri State University}  \hfill {Dec-2025}\\ 
-Master of Science in Computer Science — Data Science \hfill {GPA: 3.63}\\
+\textbf{Missouri State University}  \hfill {Dec 2025}\\ 
+Master of Science in Computer Science — Data Science \hfill {Springfield, MO}\\
 
 \vspace{0em}
 
-\section{Work Experience}
+\section{Analytical Projects}
 
-\textbf{AI/ML Engineer} \hfill {Jul 2023 -- Dec 2023}\\
-{Grootan Technologies \hfill Chennai, India}
+\textbf{Predictive Customer Churn Analysis \& Retention Dashboard}
 \begin{itemize}
-\item Implemented a self-correcting RAG system using LangChain and Mistral 7B, improving answer reliability and mitigating context errors in document-level QA.
-  \item Built a hybrid retrieval workflow combining dense embeddings and BM25 search, enhancing relevance and coverage of retrieved documents.
-  \item Developed an LLM-as-Judge evaluation pipeline to assess faithfulness and relevance across hundreds of QA examples, ensuring production-ready reliability.
-  \item Introduced batched query extraction, reducing LLM calls by ~80\% per query and enabling faster, reliable production inference.
-  \item Designed an ML-based anomaly detection system for MFA workflows, reducing redundant verification prompts by 25\%, improving user experience while maintaining security coverage.
-  
+\item Built churn prediction models using SQL, Python, and Excel on 15,000+ customer records, achieving 87\% accuracy and identifying high-risk segments for targeted retention campaigns.
+\item Engineered 25+ behavioral features and performed RFM segmentation to uncover key churn drivers (contract type, tenure, monthly charges).
+\item Developed Tableau dashboard with 12+ visualizations communicating churn risk factors and segmentation insights to support data-driven retention strategies.
 \end{itemize}
 
 \vspace{0.3em}
 
-\textbf{AI/ML Intern} \hfill {Sep 2022 -- Jul 2023}\\
-{Grootan Technologies \hfill Chennai, India}
+\textbf{E-Commerce Sales Analytics \& Business Intelligence Dashboard}
 \begin{itemize}
- \item Built a National ID authentication system for detecting counterfeit holograms using YOLO object detection, MiDaS depth estimation, and GAN-generated synthetic samples to improve robustness.
-  \item Optimized the hologram verification pipeline by eliminating redundant processing, reducing per-card detection time from 7 minutes to 3 minutes.
-  \item Applied transfer learning to fine-tune pre-trained models for limited datasets, achieving reliable counterfeit detection across varied hologram designs.
-  \item Containerized and deployed solutions using Docker and AWS, ensuring scalable production-ready pipelines for anomaly detection and identity verification.
+\item Analyzed 100,000+ transactions using SQL and Python to track revenue, profit margins, CLV, and regional performance trends.
+\item Built automated ETL pipeline with data validation and quality checks, reducing manual reporting effort by streamlining data preparation workflows.
+\item Delivered Power BI dashboard with 15+ KPI visualizations that informed inventory optimization and pricing strategy decisions.
 \end{itemize}
 
 \vspace{0.3em}
 
-\textbf{Data Science Intern} \hfill {Nov 2021 -- Mar 2022}\\
-{iNeuron.ai \hfill Bengaluru, India}
+\textbf{Financial Data Analysis \& Forecasting Dashboard}
 \begin{itemize}
-  \item Developed an end-to-end credit card default prediction project using Docker, CircleCI, and Heroku, achieving 92\% model accuracy on simulated customer transactions.
-  \item Built a CI/CD pipeline to deploy predictive models to AWS production, enabling real-time predictions.
-  \item Conducted exploratory data analysis on 30,000+ customer records to identify key features that improved model performance.
-
+\item Analyzed 5 years of financial market data using Python, SQL, and Excel to identify pricing trends and forecast investment opportunities.
+\item Built time-series forecasting models using engineered technical indicators (moving averages, RSI, MACD) to support portfolio decision-making with validated predictive accuracy.
+\item Created interactive dashboards displaying forecasts, confidence intervals, and trend insights for performance reporting.
 \end{itemize}
 
-\vspace{0.5em}
+\vspace{0.3em}
 
-\section*{Personal Projects}
-\vspace{0.2em}
+\textbf{Customer Review Analytics \& Sentiment Insights Dashboard}
 \begin{itemize}
-\small
-\item  \textbf{BioMedical Research Assistant – Multi-Agent LLM System} \\
-Fine-tuned Llama-3.1-8B on PubMedQA using QLoRA (4-bit) and built a CrewAI-based multi-agent biomedical QA pipeline with PubMed retrieval and a Streamlit interface.
-
-\vspace{4pt}
-
-\item \textbf{SafeSpace 2.0 – AI Mental Health Therapist}\\ Built an empathetic AI mental-health agent with crisis detection and therapist recommendations using LangGraph/REAct, deployed via Streamlit and Twilio WhatsApp with real-time API integrations.
-
+\item Performed NLP-based sentiment analysis on 50,000+ product reviews using Python and SQL to identify customer perception trends across categories.
+\item Built sentiment classification models achieving high accuracy to translate unstructured feedback into actionable product and service improvement insights.
+\item Automated sentiment reporting with rating distributions by product category to support data-driven marketing and product strategy decisions.
 \end{itemize}
+
+\vspace{0.3em}
+
+\textbf{Excel Sales Performance Dashboard}
+\begin{itemize}
+\item Analyzed large sales datasets using Power Query, Pivot Tables, and advanced Excel formulas to track performance across products, regions, and time.
+\item Built dynamic KPIs including sales growth, profit margin, and top-performing products using automated calculations.
+\item Designed an interactive dashboard with slicers, conditional formatting, and charts to deliver actionable business insights.
+\item Performed trend analysis and sales forecasting using Excel to support data-driven decision making.
+\end{itemize}
+
 \end{paracol}
 
 \end{document}

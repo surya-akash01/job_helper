@@ -5,6 +5,7 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+ui/frontend/node_modules/
 dist/
 
 # Chrome Session (Personal Credentials)

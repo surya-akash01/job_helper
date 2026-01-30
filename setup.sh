@@ -36,6 +36,20 @@ echo "   ✅ Installing Playwright browsers..."
 playwright install chromium
 echo "   ✅ Python setup complete."
 
+# 3.1 Install Tectonic (PDF Generator)
+echo -e "\n${GREEN}[2.5/4] Installing PDF Tools...${NC}"
+if ! command -v tectonic &> /dev/null; then
+    echo "   📦 Installing Tectonic..."
+    if command -v brew &> /dev/null; then
+        brew install tectonic
+    else
+        echo -e "${RED}⚠️  Homebrew not found. Tectonic installation skipped.${NC}"
+        echo "   (PDF generation may fail. Install tectonic manually: https://tectonic-typesetting.github.io/)"
+    fi
+else
+    echo "   ✅ Tectonic already installed."
+fi
+
 # 4. Setup Frontend
 echo -e "\n${GREEN}[3/4] Setting up Dashboard (Frontend)...${NC}"
 if command -v npm &> /dev/null; then

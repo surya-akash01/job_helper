@@ -1,189 +1,200 @@
-# Common IT/AI/ML Skills Dictionary
+# Common Data Analyst Skills Dictionary
 # This file contains skills commonly found in job descriptions
 
-# Programming Languages
-Python
-Java
-JavaScript
-TypeScript
-C++
-C#
-Go
-Rust
-R
-Scala
-Julia
-MATLAB
-Shell
-Bash
-
-# ML/AI Frameworks & Libraries
-PyTorch
-TensorFlow
-Keras
-scikit-learn
-XGBoost
-LightGBM
-Hugging Face
-Transformers
-spaCy
-NLTK
-OpenCV
-YOLO
-FastAPI
-Flask
-Django
-
-# ML/AI Concepts
-Machine Learning
-Deep Learning
-Natural Language Processing
-NLP
-Computer Vision
-Large Language Models
-LLM
-Generative AI
-Reinforcement Learning
-Transfer Learning
-Fine-tuning
-Model Training
-Model Deployment
-Neural Networks
-CNN
-RNN
-LSTM
-Transformer
-Attention Mechanism
-RAG
-Retrieval Augmented Generation
-Prompt Engineering
-Few-shot Learning
-Zero-shot Learning
-
-# Data Science & Analytics
+# Core Data Analysis & Analytics
 Data Analysis
+Data Analytics
 Statistical Analysis
+Statistical Modeling
+Business Analysis
+Business Intelligence
+BI
+Exploratory Data Analysis
+EDA
+Descriptive Statistics
+Inferential Statistics
+Predictive Analytics
+Prescriptive Analytics
+Quantitative Analysis
+Qualitative Analysis
+Root Cause Analysis
+Gap Analysis
+Trend Analysis
+Forecasting
 A/B Testing
 Hypothesis Testing
-Data Visualization
-Exploratory Data Analysis
-Feature Engineering
-Data Preprocessing
+Experiment Design
+Metrics Definition
+KPI Tracking
+Ad-hoc Analysis
+Data-Driven Decision Making
+Data Governance
+Data Quality
+Data Validation
 Data Cleaning
-ETL
-Data Pipeline
+Data Wrangling
 
-# Data Tools & Libraries
+# Programming & Scripting
+Python
+R
+RStudio
+SQL
+Structured Query Language
 Pandas
 NumPy
+SciPy
 Matplotlib
 Seaborn
 Plotly
-Jupyter
-SQL
-PostgreSQL
+Scikit-learn
+Statsmodels
+VBA
+Visual Basic for Applications
+Macro
+SAS
+SPSS
+Stata
+Julia
+Scala
+MATLAB
+
+# Database & Data Management
 MySQL
+PostgreSQL
+Postgres
+Microsoft SQL Server
+T-SQL
+Oracle Database
+PL/SQL
+IBM DB2
+SQLite
 MongoDB
+NoSQL
 Redis
-Elasticsearch
-Apache Spark
-PySpark
-Hadoop
-Kafka
-Airflow
-dbt
-
-# Cloud & DevOps
-AWS
-Azure
-Google Cloud
-GCP
-Docker
-Kubernetes
-K8s
-CI/CD
-Jenkins
-GitLab CI
-GitHub Actions
-Terraform
-Ansible
-MLOps
-Model Monitoring
-Model Versioning
-
-# Version Control & Collaboration
-Git
-GitHub
-GitLab
-Bitbucket
-Jira
-Confluence
-
-# Web Development (for full-stack AI roles)
-React
-Node.js
-Express
-REST API
-GraphQL
-HTML
-CSS
-FastAPI
-Streamlit
-Gradio
-
-# Big Data & Distributed Computing
-Spark
-Hadoop
-Hive
-Presto
-Databricks
+Cassandra
 Snowflake
 BigQuery
+Redshift
+Databricks
+Teradata
+Data Warehousing
+Data Modeling
+ETL
+Extract Transform Load
+ELT
+Data Pipeline
+Data Lake
+Schema Design
+Star Schema
+Snowflake Schema
+Dimensional Modeling
+ER Diagrams
 
-# Specialized AI Tools
-LangChain
-LlamaIndex
-Pinecone
-Weaviate
-ChromaDB
-FAISS
-Weights & Biases
-MLflow
-TensorBoard
-Optuna
-Ray
+# Data Visualization & Reporting
+Tableau
+Tableau Public
+Tableau Server
+Power BI
+PowerBI
+DAX
+Data Analysis Expressions
+Power Query
+M Language
+QlikView
+QlikSense
+Looker
+Google Data Studio
+Looker Studio
+Domo
+Sisense
+Spotfire
+SAP BusinessObjects
+Crystal Reports
+MicroStrategy
+Excel
+Microsoft Excel
+Pivot Tables
+VLOOKUP
+XLOOKUP
+Macro
+Dashboards
+Data Storytelling
+Visualization
 
-# Research & Academic
-Research
-Publications
-Papers
-Arxiv
-Conference
-NeurIPS
-ICML
-CVPR
-ACL
-EMNLP
+# Machine Learning (Applied)
+Machine Learning
+Regression
+Linear Regression
+Logistic Regression
+Classification
+Clustering
+K-Means
+Decision Trees
+Random Forest
+Time Series Analysis
+Time Series Forecasting
+NLP
+Natural Language Processing
+Sentiment Analysis
+Text Analysis
+Feature Engineering
+Model Evaluation
 
-# Soft Skills (often mentioned)
-Problem Solving
+# Tools & Platforms
+Jupyter Notebook
+GitHub
+Git
+Bitbucket
+GitLab
+Docker
+AWS
+Amazon Web Services
+S3
+EC2
+RDS
+Azure
+Azure Data Factory
+Azure SQL
+Google Cloud Platform
+GCP
+Google Analytics
+GA4
+Adobe Analytics
+Salesforce
+CRM
+HubSpot
+SAP
+Alteryx
+Knime
+Microsoft Office
+Jira
+Confluence
+Slack
+Trello
+Asana
+
+# Soft Skills & Business
 Communication
+Presentation Skills
+Stakeholder Management
+Requirements Gathering
+Problem Solving
+Critical Thinking
 Collaboration
-Team Player
+Teamwork
 Agile
 Scrum
-Leadership
+Project Management
+Time Management
+Attention to Detail
+Analytical Thinking
+Business Acumen
+Strategic Thinking
+Report Writing
+Documentation
+Consulting
 Mentoring
-
-# Business & Domain
-Product Development
-User Experience
-UX
-Metrics
-KPIs
-Business Intelligence
-Analytics
-Optimization
-Scalability
-Performance
-Production
+Leadership
+Adaptability
+Curiosity
+Storytelling

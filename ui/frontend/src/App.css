@@ -21,9 +21,10 @@ body {
 }
 
 .app {
-  max-width: 1400px;
+  max-width: 1800px;
   margin: 0 auto;
   padding: 20px;
+  width: 95%;
 }
 
 .header {
@@ -119,7 +120,7 @@ body {
   margin-bottom: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 20px;
   align-items: end;
 }
@@ -205,7 +206,7 @@ body {
 
 .jobs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 20px;
   transition: grid-template-columns 0.3s ease;
 }

@@ -80,8 +80,8 @@ def get_jobs():
         df = pd.read_excel(EXCEL_FILE, sheet_name=0)
         
         # Clean job titles - remove newlines and extra whitespace
-        if 'Job_Title' in df.columns:
-            df['Job_Title'] = df['Job_Title'].str.replace('\n', ' - ', regex=False).str.strip()
+        if 'Title' in df.columns:
+            df['Title'] = df['Title'].str.replace('\n', ' - ', regex=False).str.strip()
         
         # Remove exact duplicate jobs (same Link)
         # Remove exact duplicate jobs (same Link, or same Company+Title)
@@ -104,14 +104,14 @@ def get_jobs():
                     analysis_path = analysis_path.replace('anlysis_results', 'analysis')
                 
                 if os.path.exists(analysis_path):
-                try:
-                    with open(analysis_path, 'r') as f:
-                        analysis_data = json.load(f)
-                        job['Analysis Data'] = analysis_data
-                        # Flatten for table view if needed, or keep nested
-                        job['ats_score'] = analysis_data.get('ats_score', 'N/A')
-                except:
-                    job['Analysis Data'] = None
+                    try:
+                        with open(analysis_path, 'r') as f:
+                            analysis_data = json.load(f)
+                            job['Analysis Data'] = analysis_data
+                            # Flatten for table view if needed, or keep nested
+                            job['ats_score'] = analysis_data.get('ats_score', 'N/A')
+                    except:
+                        job['Analysis Data'] = None
             else:
                 job['Analysis Data'] = None
         
@@ -119,7 +119,7 @@ def get_jobs():
         # Clean up data and map to frontend expectations
         for job in jobs:
             # Map standardized fields to Frontend fields
-            job['Title'] = job.get('Job_Title', '')
+            job['Title'] = job.get('Title', '')
             job['Company'] = job.get('Company', '')
             job['Link'] = job.get('Job_Link', '')
             job['Location'] = job.get('Location', '')
@@ -127,7 +127,13 @@ def get_jobs():
             job['Search Query'] = job.get('Search_Query', '')
             
             # Map Score
-            score = job.get('Keywords_Matching_Score', 0)
+            # Map Score
+            # Use 'Skill Score' from Excel (scraper output)
+            score = job.get('Skill Score', 0)
+            if pd.isna(score): 
+                # Fallback to legacy column if needed
+                score = job.get('Keywords_Matching_Score', 0)
+            
             if pd.isna(score): score = 0
             job['Skill Score'] = int(score)
             
@@ -142,8 +148,13 @@ def get_jobs():
                 job['Tier'] = '🔴 Skip'
                 
             # Compute New Status
-            status = str(job.get('Status', '')).lower()
-            if status == 'new':
+            # Compute New Status
+            # Check the 'New' column from Excel directly
+            excel_new_val = str(job.get('New', '')).strip()
+            if 'NEW' in excel_new_val:
+                job['New'] = '✨ NEW'
+            # Also check 'Status' column just in case
+            elif str(job.get('Status', '')).lower() == 'new':
                 job['New'] = '✨ NEW'
             else:
                 job['New'] = ''
@@ -156,11 +167,17 @@ def get_jobs():
                  for cat, skills in tech_stack.items():
                      if isinstance(skills, list):
                          matched_skills.extend(skills)
-            
-            job['Matched Skills'] = ', '.join(matched_skills[:5]) # Top 5 skills
+                 job['Matched Skills'] = ', '.join(matched_skills[:5]) # Top 5 skills
+            # Fallback: if 'Matched Skills' is already in Excel (from scraper) and we didn't get it from JSON
+            elif 'Matched Skills' in job and pd.notna(job['Matched Skills']):
+                 pass # Keep existing value
+            else:
+                 job['Matched Skills'] = ''
             
             # Map Description for Sidebar
-            job['Job Description'] = job.get('Job_Description', '')
+            # Map Description for Sidebar
+            # Try both keys just in case
+            job['Job Description'] = job.get('Job Description', job.get('Job_Description', ''))
             
             # Map Resume Path
             job['Resume Path'] = job.get('Resume Path', '')
@@ -176,8 +193,8 @@ def get_jobs():
         # Calculate statistics
         total_jobs = len(jobs)
         yes_jobs = len([j for j in jobs if j.get('Verdict') == 'YES'])
-        good_matches = len([j for j in jobs if j.get('Keywords_Matching_Score', 0) >= 70])
-        perfect_matches = len([j for j in jobs if j.get('Keywords_Matching_Score', 0) >= 90])
+        good_matches = len([j for j in jobs if j.get('Skill Score', 0) >= 70])
+        perfect_matches = len([j for j in jobs if j.get('Skill Score', 0) >= 90])
         
         return {
             'jobs': jobs,
@@ -212,7 +229,9 @@ class UpdateAnalysisRequest(BaseModel):
     location: str
     tech_stack: dict
     suggested_tech_stack: dict = {}
+    suggested_tech_stack: dict = {}
     points: list
+    ats_score: str = 'N/A'
 
 @app.post("/api/update-analysis")
 def update_analysis(request: UpdateAnalysisRequest):
@@ -224,38 +243,67 @@ def update_analysis(request: UpdateAnalysisRequest):
         if request.row_index >= len(df):
             raise HTTPException(status_code=400, detail="Invalid row index")
 
-        # Get analysis file path
+        # Ensure Analysis_File column exists
         if 'Analysis_File' not in df.columns:
-             raise HTTPException(status_code=500, detail="Analysis_File column missing")
-             
+            df['Analysis_File'] = ''
+
+        # Get or create analysis file path
         analysis_file = df.at[request.row_index, 'Analysis_File']
 
-        if pd.isna(analysis_file) or not os.path.exists(analysis_file):
-            raise HTTPException(status_code=404, detail="No analysis file found for this job")
+        # If no file exists, create one
+        if pd.isna(analysis_file) or str(analysis_file).strip() == '':
+            # Create data/analysis directory if not exists
+            analysis_dir = Path("../../data/analysis")
+            analysis_dir.mkdir(parents=True, exist_ok=True)
+            
+            # Generate filename based on Company and Title
+            company = str(df.at[request.row_index, 'Company']).strip().replace(' ', '_')
+            title = str(df.at[request.row_index, 'Title']).strip().replace(' ', '_')
+            timestamp = datetime.now().strftime('%Y%m%d%H%M%S')
+            filename = f"{company}_{title}_{timestamp}.json"
+            
+            # Sanitize filename
+            filename = "".join([c for c in filename if c.isalpha() or c.isdigit() or c in ('_', '-', '.')])
+            
+            analysis_file = str(analysis_dir / filename)
+            
+            # Update DataFrame
+            df.at[request.row_index, 'Analysis_File'] = analysis_file
+            df.to_excel(EXCEL_FILE, sheet_name='Sheet1', index=False)
         
-        # Read current analysis from file
-        with open(analysis_file, 'r') as f:
-            analysis_data = json.load(f)
-
-        # Backup original if not already backed up
-        analysis_path = Path(analysis_file)
-        backup_file = analysis_path.with_suffix('.original.json')
-        if not backup_file.exists():
-            shutil.copy2(analysis_file, backup_file)
+        # Prepare analysis data
+        # If file exists, try to read it to preserve other keys
+        analysis_data = {}
+        if os.path.exists(analysis_file):
+            try:
+                with open(analysis_file, 'r') as f:
+                    analysis_data = json.load(f)
+                
+                # Backup original
+                analysis_path = Path(analysis_file)
+                backup_file = analysis_path.with_suffix('.original.json')
+                if not backup_file.exists():
+                    shutil.copy2(analysis_file, backup_file)
+            except:
+                pass # Start fresh if read fails
 
         # Update fields
         analysis_data['location'] = request.location
         analysis_data['tech_stack'] = request.tech_stack
         analysis_data['suggested_tech_stack'] = request.suggested_tech_stack
+        analysis_data['suggested_tech_stack'] = request.suggested_tech_stack
         analysis_data['points'] = request.points
+        analysis_data['ats_score'] = request.ats_score
+        
+        # Ensure other required fields exist for consistency
+        if 'ats_score' not in analysis_data:
+             analysis_data['ats_score'] = 'N/A'
 
         # Save updated analysis back to file
         with open(analysis_file, 'w') as f:
             json.dump(analysis_data, f, indent=2)
 
-        # No need to update Excel - the file path stays the same
-        
-        return {"success": True, "message": "Analysis updated successfully"}
+        return {"success": True, "message": "Analysis updated successfully", "file": analysis_file}
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -352,7 +400,7 @@ def generate_resume(request: GenerateResumeRequest):
         
         # Use venv Python
         # Updated to point to sibling directory 'job-applications' where venv resides
-    venv_python = Path('../../job-applications/venv/bin/python3')
+        venv_python = Path('../../venv/bin/python3')
         if not venv_python.exists():
             venv_python = 'python3'  # Fallback to system Python
         

@@ -1,0 +1,53 @@
+{
+  "location": "Pennsylvania, United States (Open to Relocate)",
+  "tech_stack": {
+    "mathematics": [
+      "Statistics",
+      "Probability",
+      "Regression Analysis",
+      "Hypothesis Testing",
+      "A/B Testing",
+      "Time Series Forecasting"
+    ],
+    "programming": [
+      "Python",
+      "SQL"
+    ],
+    "data_analysis": [
+      "Exploratory Data Analysis (EDA)",
+      "Data Validation",
+      "Model Evaluation",
+      "Predictive Modeling"
+    ],
+    "tools": [
+      "Jupyter Notebook",
+      "Scikit-learn",
+      "Excel (Advanced)"
+    ]
+  },
+  "suggested_tech_stack": {
+    "mathematics": [
+      "Calculus",
+      "Linear Algebra",
+      "Discrete Mathematics",
+      "Inductive & Deductive Reasoning"
+    ],
+    "programming": [],
+    "data_analysis": [
+      "AI Output Evaluation",
+      "Model Logic Validation"
+    ],
+    "tools": [
+      "Experiment Design",
+      "Analytical Reasoning Documentation"
+    ]
+  },
+  "points": [
+    "\\item Applied statistical and probabilistic reasoning to analyze complex datasets and evaluate analytical outcomes.",
+    "\\item Built and evaluated predictive and machine learning models using Python and Scikit-learn with focus on correctness and performance.",
+    "\\item Performed rigorous data validation and quality checks to ensure accuracy and reliability of results.",
+    "\\item Conducted exploratory data analysis to identify trends, patterns, and logical inconsistencies.",
+    "\\item Documented analytical reasoning and findings clearly to support data-driven decision making."
+  ],
+  "ats_score": "N/A"
+}
