@@ -1,4 +1,4 @@
-# ClawdBot Automation (Clean Architecture)
+#  Automation (Clean Architecture)
 
 This project automates job searching, analysis, and resume generation.
 
