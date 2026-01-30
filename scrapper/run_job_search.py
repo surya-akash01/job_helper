@@ -36,7 +36,8 @@ def load_search_queries():
             print(f"[WARNING] Failed to load search config: {e}")
     # Default fallback if file missing
     return [
-        ("AI Engineer", '("AI Engineer" OR "Artificial Intelligence Engineer") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)', 40)
+        ("AI Engineer", '("AI Engineer" OR "Artificial Intelligence Engineer") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)', 40),
+        ("Data Scientist", '("Data Scientist" ) AND ("Machine Learning" OR "Deep Learning" OR "AI" OR "Generative AI") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)', 40)
     ]
 
 SEARCH_QUERIES = load_search_queries()
