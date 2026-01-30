@@ -1,0 +1,17 @@
+[
+    {
+        "role_name": "AI Engineer",
+        "keywords": "(\"AI Engineer\" OR \"Artificial Intelligence Engineer\") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)",
+        "count": 40
+    },
+    {
+        "role_name": "Machine Learning Engineer",
+        "keywords": "(\"Machine Learning Engineer\" OR \"ML Engineer\") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)",
+        "count": 40
+    },
+    {
+        "role_name": "Data Scientist",
+        "keywords": "\"Data Scientist\" AND (\"Machine Learning\" OR \"Deep Learning\" OR \"AI\" OR \"Generative AI\") NOT (Senior OR Sr. OR Principal OR Staff OR Lead OR Manager)",
+        "count": 40
+    }
+]

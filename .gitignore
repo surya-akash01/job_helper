@@ -1,0 +1,19 @@
+# User-specific configurations
+.env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Chrome Session (Personal Credentials)
+chrome_session/
+chrome_session_v2/
+
+# Logs
+scrapper/*.log
+scrapper/ghostdriver.log
+ui/backend/instance/
+
+# Data (Optional - Keep this if you want to share the job list, but usually local)
+# data/jobs_master.xlsx
+# data/resumes/*.pdf
